@@ -1,6 +1,9 @@
 {
     "dataset": "PTB-XL",
-    "available_records": 1492,
+    "dataset_version": "1.0.3",
+    "available_records": 21799,
+    "used_records": 21388,
+    "excluded_records": 411,
     "sampling_rate": 100,
     "signal_shape": [
         12,
@@ -13,7 +16,10 @@
         "CD",
         "HYP"
     ],
-    "train_records": 1111,
-    "validation_records": 187,
-    "test_records": 194
+    "train_records": 17084,
+    "validation_records": 2146,
+    "test_records": 2158,
+    "split_method": "Official PTB-XL strat_fold",
+    "normalization": "Per-lead mean and standard deviation calculated on training data only",
+    "multi_label": true
 }

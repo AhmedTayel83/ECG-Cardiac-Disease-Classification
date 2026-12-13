@@ -1,17 +1,11 @@
+# ECG signals and raw dataset
+ECG_Preprocessing/data/records100
+ECG_Preprocessing/data/records100_backup_1492
+ptbxl/
 
-# Virtual Environment
-.venv/
-venv/
+# Old backups
+ECG_Preprocessing/processed_backup_1492/
 
 # Python cache
 __pycache__/
-*.py[cod]
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Environment variables
-.env
-
-# IDE
-.vscode/
+*.pyc
