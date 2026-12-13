@@ -1,0 +1,19 @@
+{
+    "dataset": "PTB-XL",
+    "available_records": 1492,
+    "sampling_rate": 100,
+    "signal_shape": [
+        12,
+        1000
+    ],
+    "labels": [
+        "NORM",
+        "MI",
+        "STTC",
+        "CD",
+        "HYP"
+    ],
+    "train_records": 1111,
+    "validation_records": 187,
+    "test_records": 194
+}
