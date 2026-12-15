@@ -9,3 +9,12 @@ ECG_Preprocessing/processed_backup_1492/
 # Python cache
 __pycache__/
 *.pyc
+
+
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Large ECG cache
+Hybrid_Model/ecg_cache.pt
