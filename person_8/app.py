@@ -192,6 +192,30 @@ st.markdown(
         border: 1px solid rgba(110,231,183,.65) !important;
       }
       [data-testid="stAlert"] * { color: #ffffff !important; }
+      [data-testid="stAlertContainer"], div[role="alert"] {
+        background: linear-gradient(90deg, rgba(6,95,70,.92),
+                    rgba(8,116,144,.92)) !important;
+        border-radius: 16px !important;
+      }
+      [data-testid="stAlertContainer"] *, div[role="alert"] * {
+        color: #ffffff !important;
+      }
+      .app-banner {
+        border-radius: 16px; padding: 14px 18px; margin: 6px 0 14px;
+        color: #ffffff; font-weight: 600; backdrop-filter: blur(10px);
+        box-shadow: 0 12px 32px rgba(8,47,73,.45);
+        animation: floatUp .6s ease both;
+      }
+      .app-banner-success {
+        background: linear-gradient(90deg, rgba(5,122,85,.92), rgba(8,145,178,.92));
+        border: 1px solid rgba(110,231,183,.75);
+        box-shadow: 0 12px 32px rgba(8,47,73,.45), 0 0 26px rgba(52,211,153,.45);
+      }
+      .app-banner-info {
+        background: linear-gradient(90deg, rgba(29,78,216,.88), rgba(124,58,237,.88));
+        border: 1px solid rgba(147,197,253,.75);
+        box-shadow: 0 12px 32px rgba(8,47,73,.45), 0 0 26px rgba(96,165,250,.4);
+      }
       [data-baseweb="select"] > div {
         border-radius: 14px !important;
         background: rgba(15,23,42,.55) !important;
@@ -215,6 +239,19 @@ def get_predictor() -> ECGPredictor:
 
 
 predictor = get_predictor()
+
+
+def banner(text: str, kind: str = "info") -> None:
+    """Glass banner with guaranteed contrast on the glowing theme.
+
+    Streamlit's built-in st.success/st.info keep pale backgrounds that
+    clash with this theme's light text, so render our own banner HTML
+    (single line, no indentation — Markdown would leak indented HTML).
+    """
+    st.markdown(
+        f'<div class="app-banner app-banner-{kind}">{text}</div>',
+        unsafe_allow_html=True,
+    )
 
 # ---------------------------------------------------------------- hero ----
 st.markdown(
@@ -247,7 +284,8 @@ if predictor.mode == "demo":
         "then restart the app — no code change needed."
     )
 else:
-    st.success(f"Trained model connected: **{predictor.model_name}**")
+    banner(f"✅ Trained model connected: <b>{predictor.model_name}</b>",
+           "success")
 
 for warning in predictor.load_warnings:
     st.warning(warning)
@@ -350,8 +388,8 @@ except ECGValidationError as exc:
     )
 
 if signal is None:
-    st.info("👆 Upload an ECG file, or press **Try a sample ECG** to see how "
-            "the results look.")
+    banner("👆 Upload an ECG file, or press <b>Try a sample ECG</b> to see "
+           "how the results look.", "info")
     with st.expander("ℹ️ About the five classes"):
         for cls in CLASSES:
             en, ar, desc = CLASS_INFO[cls]
@@ -366,10 +404,10 @@ for warning in input_warnings:
 st.caption(f"Source: **{source_name}** · shape after preparation: "
            f"12 leads × {signal.shape[1]} samples")
 if true_labels:
-    st.info(f"Known PTB-XL labels for this record: **{', '.join(true_labels)}** "
-            "— compare with the model's prediction below. "
-            "(These examples were never used in training; they are from "
-            "the held-out test fold.)")
+    banner(f"Known PTB-XL labels for this record: "
+           f"<b>{', '.join(true_labels)}</b> — compare with the model's "
+           "prediction below. (These examples were never used in training; "
+           "they are from the held-out test fold.)", "info")
 
 # ---------------------------------------------------------- ECG plot ------
 st.subheader("2) ECG Signal (12 leads)")
