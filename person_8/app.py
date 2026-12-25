@@ -43,28 +43,161 @@ CLASS_COLORS = {
 st.markdown(
     """
     <style>
-      .hero {
-        background: linear-gradient(120deg, #0f172a 0%, #123a5f 55%, #0e7490 100%);
-        border-radius: 18px; padding: 28px 32px; color: #fff;
-        margin-bottom: 18px;
+      /* ===== Animated glowing-heart theme ===== */
+      @keyframes gradientFlow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
       }
-      .hero h1 { margin: 0 0 6px 0; font-size: 1.9rem; line-height: 1.25; }
-      .hero p  { margin: 0; opacity: .88; font-size: 1rem; }
+      @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        14% { transform: scale(1.18); }
+        28% { transform: scale(1); }
+        42% { transform: scale(1.12); }
+        60% { transform: scale(1); }
+      }
+      @keyframes ecgDash {
+        to { stroke-dashoffset: -640; }
+      }
+      @keyframes glowPulse {
+        0%, 100% { opacity: .55; transform: scale(1); }
+        50% { opacity: .95; transform: scale(1.06); }
+      }
+      @keyframes floatUp {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .stApp {
+        background: linear-gradient(125deg, #1b1040 0%, #123a6d 30%,
+                    #0e7490 58%, #155e75 78%, #831843 115%);
+        background-size: 280% 280%;
+        animation: gradientFlow 22s ease infinite;
+        color: #f0f9ff;
+      }
+      .stApp::before {
+        content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+        background:
+          radial-gradient(560px 380px at 88% 6%, rgba(244,63,94,.42), transparent 65%),
+          radial-gradient(640px 460px at 6% 92%, rgba(34,211,238,.34), transparent 65%),
+          radial-gradient(420px 320px at 55% 55%, rgba(168,85,247,.26), transparent 65%);
+        animation: glowPulse 7s ease-in-out infinite;
+      }
+      .stApp::after {
+        content: "¾4"; position: fixed; right: -3rem; bottom: -6rem;
+        font-size: 26rem; line-height: 1; pointer-events: none; z-index: 0;
+        color: rgba(244,63,94,.13);
+        text-shadow: 0 0 90px rgba(244,63,94,.55), 0 0 160px rgba(244,63,94,.35);
+        animation: heartbeat 2.6s ease-in-out infinite;
+      }
+      [data-testid="stMain"], [data-testid="stSidebar"] { position: relative; z-index: 1; }
+      [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, rgba(30,16,72,.92), rgba(12,42,84,.92) 55%,
+                    rgba(80,18,54,.92)) !important;
+        border-right: 1px solid rgba(244,114,182,.45);
+        box-shadow: 6px 0 34px rgba(244,63,94,.28);
+        backdrop-filter: blur(14px);
+      }
+      [data-testid="stSidebar"] * { color: #f0f9ff !important; }
+      h1, h2, h3 { color: #ffffff !important;
+                   text-shadow: 0 2px 18px rgba(34,211,238,.45); }
+      p, label, .stCaption, [data-testid="stCaptionContainer"] { color: #e0f2fe !important; }
+      .hero {
+        position: relative; overflow: hidden;
+        background: linear-gradient(120deg, rgba(76,29,149,.78), rgba(14,116,144,.72) 55%,
+                    rgba(190,24,93,.72));
+        border: 1px solid rgba(125,211,252,.55);
+        border-radius: 24px; padding: 30px 34px 22px; color: #fff;
+        margin-bottom: 18px; backdrop-filter: blur(12px);
+        box-shadow: 0 18px 50px rgba(8,47,73,.55), 0 0 42px rgba(244,63,94,.38),
+                    inset 0 1px 0 rgba(255,255,255,.35);
+        animation: floatUp .7s ease both;
+      }
+      .hero::before {
+        content: ""; position: absolute; inset: -60% -20% auto auto;
+        width: 420px; height: 420px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(244,63,94,.55), transparent 65%);
+        animation: glowPulse 3.4s ease-in-out infinite;
+      }
+      .hero h1 { margin: 0 0 8px 0; font-size: 2rem; line-height: 1.25;
+                 position: relative; }
+      .hero p { margin: 0; opacity: .94; font-size: 1.02rem; position: relative; }
+      .hero-heart {
+        display: inline-block; font-size: 2.3rem; margin-right: .35rem;
+        filter: drop-shadow(0 0 14px rgba(244,63,94,.95))
+                drop-shadow(0 0 34px rgba(244,63,94,.65));
+        animation: heartbeat 1.9s ease-in-out infinite;
+        transform-origin: center;
+      }
+      .ecg-line { display: block; width: 100%; height: 54px; margin-top: 12px;
+                  position: relative; }
+      .ecg-line polyline {
+        fill: none; stroke: #67e8f9; stroke-width: 3; stroke-linejoin: round;
+        stroke-linecap: round; stroke-dasharray: 320 320;
+        filter: drop-shadow(0 0 7px rgba(103,232,249,.95))
+                drop-shadow(0 0 18px rgba(34,211,238,.7));
+        animation: ecgDash 3.2s linear infinite;
+      }
       .prob-card {
-        border: 1px solid rgba(128,128,128,.25); border-radius: 14px;
-        padding: 14px 16px; margin-bottom: 10px;
+        border: 1px solid rgba(186,230,253,.35); border-radius: 18px;
+        padding: 16px 18px; margin-bottom: 12px; color: #f0f9ff;
+        background: linear-gradient(120deg, rgba(255,255,255,.13), rgba(255,255,255,.05));
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 34px rgba(8,47,73,.45), inset 0 1px 0 rgba(255,255,255,.28);
+        transition: transform .25s ease, box-shadow .25s ease;
+        animation: floatUp .6s ease both;
+      }
+      .prob-card:hover {
+        transform: translateY(-3px) scale(1.005);
+        box-shadow: 0 18px 44px rgba(8,47,73,.55), 0 0 28px rgba(103,232,249,.35);
       }
       .prob-head { display:flex; justify-content:space-between; align-items:center; }
-      .prob-name { font-weight: 700; font-size: 1.05rem; }
-      .prob-sub  { opacity: .75; font-size: .85rem; }
-      .prob-val  { font-weight: 800; font-size: 1.25rem; }
-      .bar-bg { height: 12px; border-radius: 999px; margin-top: 10px;
-                background: rgba(128,128,128,.22); position: relative; }
-      .bar-fill { height: 12px; border-radius: 999px; }
-      .thr-mark { position:absolute; top:-3px; width:3px; height:18px;
-                  background:#111827; border-radius:2px; opacity:.75; }
-      .badge { display:inline-block; padding:2px 10px; border-radius:999px;
-               font-size:.78rem; font-weight:700; color:#fff; }
+      .prob-name { font-weight: 800; font-size: 1.08rem; color: #fff; }
+      .prob-sub { opacity: .88; font-size: .86rem; color: #e0f2fe; }
+      .prob-val { font-weight: 900; font-size: 1.35rem; color: #fff;
+                  text-shadow: 0 0 16px rgba(103,232,249,.8); }
+      .bar-bg { height: 14px; border-radius: 999px; margin-top: 11px;
+                background: rgba(15,23,42,.55); position: relative;
+                box-shadow: inset 0 2px 6px rgba(0,0,0,.5); }
+      .bar-fill { height: 14px; border-radius: 999px;
+                  box-shadow: 0 0 16px currentColor, 0 0 34px currentColor;
+                  transition: width .8s ease; }
+      .thr-mark { position:absolute; top:-4px; width:4px; height:22px;
+                  background:#ffffff; border-radius:3px;
+                  box-shadow: 0 0 10px rgba(255,255,255,.95); }
+      .badge { display:inline-block; padding:3px 12px; border-radius:999px;
+               font-size:.78rem; font-weight:800; color:#fff; letter-spacing:.04em;
+               box-shadow: 0 0 16px currentColor; }
+      .stButton > button, .stDownloadButton > button {
+        border-radius: 999px !important; border: 1px solid rgba(125,211,252,.7) !important;
+        background: linear-gradient(90deg, #0891b2, #7c3aed 55%, #db2777) !important;
+        color: #fff !important; font-weight: 800 !important;
+        box-shadow: 0 10px 28px rgba(124,58,237,.45), 0 0 22px rgba(219,39,119,.35);
+        transition: transform .2s ease, box-shadow .2s ease;
+      }
+      .stButton > button:hover, .stDownloadButton > button:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 14px 34px rgba(124,58,237,.55), 0 0 34px rgba(219,39,119,.55);
+      }
+      [data-testid="stFileUploaderDropzone"], [data-testid="stExpander"] {
+        border-radius: 18px !important;
+        border: 1px dashed rgba(103,232,249,.65) !important;
+        background: rgba(255,255,255,.09) !important;
+        backdrop-filter: blur(10px);
+      }
+      [data-testid="stAlert"] {
+        border-radius: 16px !important; backdrop-filter: blur(10px);
+        box-shadow: 0 12px 32px rgba(8,47,73,.4);
+      }
+      [data-baseweb="select"] > div {
+        border-radius: 14px !important;
+        background: rgba(15,23,42,.55) !important;
+        border-color: rgba(103,232,249,.55) !important;
+      }
+      ::-webkit-scrollbar { width: 10px; }
+      ::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: linear-gradient(180deg, #06b6d4, #8b5cf6, #ec4899);
+      }
     </style>
     """,
     unsafe_allow_html=True,
@@ -83,10 +216,18 @@ predictor = get_predictor()
 st.markdown(
     """
     <div class="hero">
-      <h1>🫀 ECG-Based Multi-Label Cardiac Disease Classification</h1>
+      <h1><span class="hero-heart">🫀</span>ECG-Based Multi-Label Cardiac
+      Disease Classification</h1>
       <p>Upload a 10-second, 12-lead ECG recording and the deep-learning model
       estimates the probability of five cardiac categories at the same time:
       <b>NORM · MI · STTC · CD · HYP</b>.</p>
+      <svg class="ecg-line" viewBox="0 0 1200 60" preserveAspectRatio="none"
+           aria-hidden="true">
+        <polyline points="0,32 150,32 185,32 205,14 228,48 248,6 272,32
+          430,32 465,32 485,14 508,48 528,6 552,32 710,32 745,32 765,14
+          788,48 808,6 832,32 990,32 1025,32 1045,14 1068,48 1088,6 1112,32
+          1200,32"/>
+      </svg>
     </div>
     """,
     unsafe_allow_html=True,
@@ -235,14 +376,21 @@ for i, lead in enumerate(LEAD_NAMES):
     row, col = divmod(i, 2)
     fig.add_trace(
         go.Scatter(x=time_axis, y=signal[i], mode="lines",
-                   line=dict(width=1.1, color="#0e7490"), name=lead,
+                   line=dict(width=1.5, color="#22d3ee"), name=lead,
                    hovertemplate=f"{lead}<br>t=%{{x:.2f}}s<br>%{{y:.3f}} mV<extra></extra>"),
         row=row + 1, col=col + 1,
     )
 fig.update_layout(height=720, showlegend=False,
                   margin=dict(l=30, r=20, t=40, b=30),
-                  xaxis_title="Time (s)")
-fig.update_xaxes(title_text="Time (s)", row=6)
+                  xaxis_title="Time (s)",
+                  paper_bgcolor="rgba(10,25,55,0.35)",
+                  plot_bgcolor="rgba(10,25,55,0.35)",
+                  font=dict(color="#e0f2fe", size=12))
+fig.update_xaxes(title_text="Time (s)", row=6,
+                 gridcolor="rgba(186,230,253,0.16)",
+                 zerolinecolor="rgba(244,114,182,0.45)")
+fig.update_yaxes(gridcolor="rgba(186,230,253,0.16)",
+                 zerolinecolor="rgba(244,114,182,0.45)")
 st.plotly_chart(fig, width="stretch")
 
 # ---------------------------------------------------------- prediction ----
@@ -275,8 +423,8 @@ for cls in CLASSES:
     # NOTE: no leading indentation in this HTML — Markdown would render
     # indented lines as a code block and leak raw tags on screen.
     badge_html = (
-        f'<span class="badge" style="background:{CLASS_COLORS[cls]}">'
-        "PREDICTED</span>"
+        f'<span class="badge" style="background:{CLASS_COLORS[cls]};'
+        f'box-shadow:0 0 18px {CLASS_COLORS[cls]}">PREDICTED</span>'
         if is_predicted else ""
     )
     st.markdown(
@@ -287,10 +435,10 @@ for cls in CLASSES:
         f'</div><div class="prob-val">{prob * 100:.1f}%</div></div>'
         f'<div class="bar-bg">'
         f'<div class="bar-fill" style="width:{prob * 100:.1f}%;'
-        f'background:{CLASS_COLORS[cls]}"></div>'
+        f'background:{CLASS_COLORS[cls]};color:{CLASS_COLORS[cls]}"></div>'
         f'<div class="thr-mark" style="left:{thr * 100:.1f}%" '
         f'title="Threshold {thr:.2f}"></div></div>'
-        f'<div class="prob-sub">threshold = {thr:.2f} (black mark)</div>'
+        f'<div class="prob-sub">threshold = {thr:.2f} (white mark)</div>'
         f"</div>",
         unsafe_allow_html=True,
     )
