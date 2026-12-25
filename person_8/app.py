@@ -272,26 +272,26 @@ for cls in CLASSES:
     thr = result.thresholds[cls]
     en, ar, _ = CLASS_INFO[cls]
     is_predicted = cls in result.predicted
+    # NOTE: no leading indentation in this HTML — Markdown would render
+    # indented lines as a code block and leak raw tags on screen.
+    badge_html = (
+        f'<span class="badge" style="background:{CLASS_COLORS[cls]}">'
+        "PREDICTED</span>"
+        if is_predicted else ""
+    )
     st.markdown(
-        f"""
-        <div class="prob-card" style="border-left:6px solid {CLASS_COLORS[cls]}">
-          <div class="prob-head">
-            <div>
-              <span class="prob-name">{cls}</span>
-              <span class="prob-sub"> — {en} · {ar}</span>
-              {'<span class="badge" style="background:' + CLASS_COLORS[cls] + '">PREDICTED</span>' if is_predicted else ''}
-            </div>
-            <div class="prob-val">{prob * 100:.1f}%</div>
-          </div>
-          <div class="bar-bg">
-            <div class="bar-fill" style="width:{prob * 100:.1f}%;
-                 background:{CLASS_COLORS[cls]}"></div>
-            <div class="thr-mark" style="left:{thr * 100:.1f}%"
-                 title="Threshold {thr:.2f}"></div>
-          </div>
-          <div class="prob-sub">threshold = {thr:.2f} (black mark)</div>
-        </div>
-        """,
+        f'<div class="prob-card" style="border-left:6px solid {CLASS_COLORS[cls]}">'
+        f'<div class="prob-head"><div>'
+        f'<span class="prob-name">{cls}</span>'
+        f'<span class="prob-sub"> — {en} · {ar}</span> {badge_html}'
+        f'</div><div class="prob-val">{prob * 100:.1f}%</div></div>'
+        f'<div class="bar-bg">'
+        f'<div class="bar-fill" style="width:{prob * 100:.1f}%;'
+        f'background:{CLASS_COLORS[cls]}"></div>'
+        f'<div class="thr-mark" style="left:{thr * 100:.1f}%" '
+        f'title="Threshold {thr:.2f}"></div></div>'
+        f'<div class="prob-sub">threshold = {thr:.2f} (black mark)</div>'
+        f"</div>",
         unsafe_allow_html=True,
     )
 
