@@ -187,7 +187,11 @@ st.markdown(
       [data-testid="stAlert"] {
         border-radius: 16px !important; backdrop-filter: blur(10px);
         box-shadow: 0 12px 32px rgba(8,47,73,.4);
+        background: linear-gradient(90deg, rgba(6,95,70,.88),
+                    rgba(8,116,144,.88)) !important;
+        border: 1px solid rgba(110,231,183,.65) !important;
       }
+      [data-testid="stAlert"] * { color: #ffffff !important; }
       [data-baseweb="select"] > div {
         border-radius: 14px !important;
         background: rgba(15,23,42,.55) !important;
